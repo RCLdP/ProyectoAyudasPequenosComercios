@@ -28,45 +28,6 @@ La base de datos se llama `davi` y tiene cuatro tablas:
 | `cliente` | Usuarios que consultan comercios y escriben reseñas | `id_cliente`, `nombre`, `email` (único), `localidad`, `fecha_registro` |
 | `resena` | Valoraciones de un cliente sobre un comercio | `id_resena`, `puntuacion`, `comentario`, `fecha_resena`, `id_cliente` (FK), `id_comercio` (FK) |
  
-### Diagrama entidad-relación
- 
-```mermaid
-erDiagram
-    planes   ||--o{ comercio : "contratado por"
-    comercio ||--o{ resena   : "recibe"
-    cliente  ||--o{ resena   : "escribe"
- 
-    planes {
-        int id_plan PK
-        varchar nombre
-        decimal precio_mensual
-        int max_anuncios
-    }
-    comercio {
-        int id_comercio PK
-        varchar nombre
-        varchar categoria
-        varchar localidad
-        date fecha_alta
-        int id_plan FK
-    }
-    cliente {
-        int id_cliente PK
-        varchar nombre
-        varchar email UK
-        varchar localidad
-        date fecha_registro
-    }
-    resena {
-        int id_resena PK
-        int puntuacion
-        varchar comentario
-        date fecha_resena
-        int id_cliente FK
-        int id_comercio FK
-    }
-```
- 
 ### Planes incluidos en los datos de prueba
  
 | Plan | Precio mensual | Máx. anuncios |
